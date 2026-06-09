@@ -1,16 +1,53 @@
-# React + Vite
+# Task Manager Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a React app built with Vite. It connects to a backend API and is designed to deploy on Vercel.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a `.env` file in the project root with this value:
+   ```env
+   VITE_BASE_URL=https://backend-nu-brown-83.vercel.app
+   ```
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
 
-## React Compiler
+## Environment configuration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The app uses `import.meta.env.VITE_BASE_URL` to determine the backend API host.
 
-## Expanding the ESLint configuration
+- Local development: use `.env`
+- Vercel production: set `VITE_BASE_URL` in the Vercel project environment variables
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Required environment variable
+
+```env
+VITE_BASE_URL=https://backend-nu-brown-83.vercel.app
+```
+
+## Vercel deployment
+
+Use the following settings when deploying this app to Vercel:
+
+- Framework Preset: `Vite`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+### Vercel environment variables
+
+In your Vercel project, go to `Settings` → `Environment Variables` and add:
+
+- Name: `VITE_BASE_URL`
+- Value: `https://backend-nu-brown-83.vercel.app`
+- Environment: `Production` (and `Preview` if you want preview deploys)
+
+This ensures the app does not fall back to `http://localhost:3000` on deployment.
+
+## About the code fix
+
+`src/Config/Route.jsx` now requires `VITE_BASE_URL` for production builds. If it is missing, the app throws a clear error instead of silently using localhost.
