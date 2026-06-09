@@ -1,0 +1,90 @@
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+/* Task Board Styling */
+.card {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.card-header {
+  border-radius: 8px 8px 0 0;
+  padding: 1rem;
+}
+
+.card-body {
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+/* Task Card Styling */
+.card-body > .card {
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+}
+
+.card-body > .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Button Styling */
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Input Group Styling */
+.input-group .form-control {
+  border-color: #dee2e6;
+}
+
+.input-group .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Empty State */
+.text-muted.text-center {
+  font-size: 0.95rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .card-body {
+    max-height: 400px;
+  }
+
+  h1.display-4 {
+    font-size: 2rem;
+  }
+}
+
+/* Scrollbar styling */
+.card-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
